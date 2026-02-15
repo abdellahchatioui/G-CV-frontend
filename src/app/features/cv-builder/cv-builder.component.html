@@ -1,0 +1,208 @@
+
+    <div class="bg-white shadow-xl rounded-2xl overflow-hidden border border-slate-200">
+      <form class="p-8 space-y-12">
+        
+        <section>
+          <div class="flex items-center space-x-2 mb-6 border-b border-slate-100 pb-2">
+            <span class="text-2xl">👤</span>
+            <h2 class="text-xl font-bold text-slate-800">Informations Personnelles</h2>
+          </div>
+          
+          <div class="flex flex-col-reverse md:flex-row gap-8">
+            <div class="flex-1 space-y-4">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="flex flex-col">
+                  <label class="text-sm font-semibold text-slate-700 mb-1">Prénom *</label>
+                  <input type="text" [(ngModel)]="cvData.prenom" name="prenom" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition">
+                </div>
+                <div class="flex flex-col">
+                  <label class="text-sm font-semibold text-slate-700 mb-1">Nom *</label>
+                  <input type="text" [(ngModel)]="cvData.nom" name="nom" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="flex flex-col">
+                  <label class="text-sm font-semibold text-slate-700 mb-1">Email *</label>
+                  <input type="email" [(ngModel)]="cvData.email" name="email" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none transition">
+                </div>
+                <div class="flex flex-col">
+                  <label class="text-sm font-semibold text-slate-700 mb-1">Téléphone</label>
+                  <input type="tel" [(ngModel)]="cvData.telephone" name="telephone" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none transition">
+                </div>
+              </div>
+
+              <div class="flex flex-col">
+                <label class="text-sm font-semibold text-slate-700 mb-1">Titre Professionnel</label>
+                <input type="text" [(ngModel)]="cvData.titreProfessionnel" name="titre" placeholder="Ex: Développeur Full Stack" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none transition text-indigo-700 font-medium">
+              </div>
+
+              <div class="flex flex-col">
+                <label class="text-sm font-semibold text-slate-700 mb-1">Résumé / Profil</label>
+                <textarea [(ngModel)]="cvData.resume" name="resume" rows="3" placeholder="Brève description de votre profil..." class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none transition"></textarea>
+              </div>
+            </div>
+
+            <div class="md:w-1/3 flex flex-col items-center justify-start pt-2">
+              <div class="p-6 bg-slate-50 rounded-xl border-2 border-dashed border-slate-200 w-full flex flex-col items-center">
+                <label class="block text-sm font-bold text-slate-700 mb-4">📷 Photo de Profil</label>
+                <div *ngIf="photoPreview" class="relative group mb-4">
+                  <img [src]="photoPreview" alt="Profile" class="w-32 h-32 rounded-full object-cover border-4 border-white shadow-md">
+                  <button type="button" (click)="removePhoto()" class="absolute -top-1 -right-1 bg-red-500 text-white w-7 h-7 rounded-full flex items-center justify-center hover:bg-red-600 shadow-lg transition-transform hover:scale-110">×</button>
+                </div>
+                <div class="w-full">
+                  <input type="file" accept="image/*" (change)="onPhotoSelected($event)" id="photoInput" class="hidden">
+                  <label for="photoInput" class="block w-full text-center py-2.5 bg-white border border-slate-300 text-slate-700 font-medium rounded-lg cursor-pointer hover:bg-slate-50 hover:text-indigo-600 transition shadow-sm">
+                     Choisir un fichier
+                  </label>
+                  <p class="mt-2 text-center text-xs text-slate-400">JPG/PNG (Max. 2MB)</p>
+                </div>
+              </div>
+              
+              <div class="w-full mt-4 space-y-3">
+                 <input type="text" [(ngModel)]="cvData.ville" name="ville" placeholder="Ville" class="w-full px-4 py-2 border border-slate-300 rounded-lg text-sm">
+                 <input type="text" [(ngModel)]="cvData.pays" name="pays" placeholder="Pays" class="w-full px-4 py-2 border border-slate-300 rounded-lg text-sm">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="space-y-6">
+          <div class="flex items-center space-x-2 mb-4 border-b border-slate-100 pb-2">
+            <span class="text-2xl">💼</span>
+            <h2 class="text-xl font-bold text-slate-800">Expériences Professionnelles</h2>
+          </div>
+
+          <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 space-y-4">
+            <input type="text" [(ngModel)]="newExperience.poste" name="exp_poste" placeholder="Intitulé du poste" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <input type="text" [(ngModel)]="newExperience.entreprise" name="exp_entreprise" placeholder="Entreprise" class="px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500">
+              <input type="text" [(ngModel)]="newExperience.lieu" name="exp_lieu" placeholder="Lieu" class="px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500">
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="flex flex-col">
+                <label class="text-xs text-slate-500 ml-1">Date début</label>
+                <input type="date" [(ngModel)]="newExperience.dateDebut" name="exp_dateDebut" class="px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500">
+              </div>
+              <div class="flex flex-col">
+                <label class="text-xs text-slate-500 ml-1">Date fin</label>
+                <input type="date" [(ngModel)]="newExperience.dateFin" name="exp_dateFin" [disabled]="newExperience.enCours" class="px-4 py-2 border border-slate-300 rounded-lg disabled:bg-slate-100 disabled:text-slate-400">
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+               <input type="checkbox" [(ngModel)]="newExperience.enCours" name="exp_enCours" id="enCours" class="w-4 h-4 text-indigo-600 rounded focus:ring-indigo-500">
+               <label for="enCours" class="text-sm text-slate-700">Poste actuel</label>
+            </div>
+
+            <textarea [(ngModel)]="newExperience.description" name="exp_desc" placeholder="Détails des missions..." rows="3" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500"></textarea>
+
+            <button type="button" (click)="addExperience()" class="w-full py-2.5 bg-slate-800 text-white rounded-lg font-medium hover:bg-slate-900 transition shadow-sm flex items-center justify-center gap-2">
+              <span>+</span> Ajouter l'expérience
+            </button>
+          </div>
+
+          <div class="space-y-3">
+            <div *ngFor="let exp of cvData.experiences; let i = index" class="flex items-center justify-between p-4 bg-white rounded-lg border border-slate-200 shadow-sm hover:border-indigo-200 transition">
+              <div>
+                <p class="font-bold text-slate-800">{{ exp.poste }}</p>
+                <p class="text-sm text-slate-500">{{ exp.entreprise }} • {{ exp.lieu }}</p>
+              </div>
+              <button (click)="removeExperience(i)" class="text-slate-400 hover:text-red-500 p-2 transition">🗑️</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="space-y-6">
+          <div class="flex items-center space-x-2 mb-4 border-b border-slate-100 pb-2">
+            <span class="text-2xl">🎓</span>
+            <h2 class="text-xl font-bold text-slate-800">Formations</h2>
+          </div>
+
+          <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <input type="text" [(ngModel)]="newFormation.diplome" name="form_diplome" placeholder="Diplôme (ex: Master)" class="px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500">
+              <input type="text" [(ngModel)]="newFormation.etablissement" name="form_etablissement" placeholder="Établissement" class="px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500">
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+               <input type="text" [(ngModel)]="newFormation.lieu" name="form_lieu" placeholder="Lieu" class="px-4 py-2 border border-slate-300 rounded-lg">
+               <input type="date" [(ngModel)]="newFormation.dateObtention" name="form_date" class="px-4 py-2 border border-slate-300 rounded-lg">
+            </div>
+            <button type="button" (click)="addFormation()" class="w-full py-2.5 bg-slate-800 text-white rounded-lg font-medium hover:bg-slate-900 transition shadow-sm">
+              + Ajouter la formation
+            </button>
+          </div>
+
+          <div class="space-y-3">
+            <div *ngFor="let form of cvData.formations; let i = index" class="flex items-center justify-between p-4 bg-white rounded-lg border border-slate-200 shadow-sm hover:border-indigo-200 transition">
+              <div>
+                <p class="font-bold text-slate-800">{{ form.diplome }}</p>
+                <p class="text-sm text-slate-500">{{ form.etablissement }}</p>
+              </div>
+              <button (click)="removeFormation(i)" class="text-slate-400 hover:text-red-500 p-2 transition">🗑️</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-8 pt-4">
+          
+          <div class="space-y-4 p-5 bg-slate-50 rounded-xl border border-slate-200">
+            <h3 class="font-bold text-slate-800 flex items-center gap-2 text-lg">🚀 Compétences</h3>
+            <div class="flex gap-2">
+              <input type="text" [(ngModel)]="tempInputs.competence" name="c" class="flex-1 px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500" placeholder="Ex: Java" (keyup.enter)="addItem('competences', 'competence')">
+              <button (click)="addItem('competences', 'competence')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 rounded-lg shadow-sm font-bold">+</button>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span *ngFor="let c of cvData.competences; let i = index" class="bg-white border border-slate-200 text-slate-700 px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-2 shadow-sm">
+                {{c}} <button (click)="removeItem('competences', i)" class="text-slate-400 hover:text-red-500">×</button>
+              </span>
+            </div>
+          </div>
+
+          <div class="space-y-4 p-5 bg-slate-50 rounded-xl border border-slate-200">
+            <h3 class="font-bold text-slate-800 flex items-center gap-2 text-lg">🌍 Langues</h3>
+            <div class="flex gap-2">
+              <input type="text" [(ngModel)]="tempInputs.langue" name="l" class="flex-1 px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500" placeholder="Ex: Anglais" (keyup.enter)="addItem('langues', 'langue')">
+              <button (click)="addItem('langues', 'langue')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 rounded-lg shadow-sm font-bold">+</button>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span *ngFor="let l of cvData.langues; let i = index" class="bg-white border border-slate-200 text-slate-700 px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-2 shadow-sm">
+                {{l}} <button (click)="removeItem('langues', i)" class="text-slate-400 hover:text-red-500">×</button>
+              </span>
+            </div>
+          </div>
+
+          <div class="space-y-4 p-5 bg-slate-50 rounded-xl border border-slate-200">
+            <h3 class="font-bold text-slate-800 flex items-center gap-2 text-lg">🎨 Loisirs</h3>
+            <div class="flex gap-2">
+              <input type="text" [(ngModel)]="tempInputs.loisir" name="h" class="flex-1 px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500" placeholder="Ex: Tennis" (keyup.enter)="addItem('loisirs', 'loisir')">
+              <button (click)="addItem('loisirs', 'loisir')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 rounded-lg shadow-sm font-bold">+</button>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span *ngFor="let l of cvData.loisirs; let i = index" class="bg-white border border-slate-200 text-slate-700 px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-2 shadow-sm">
+                {{l}} <button (click)="removeItem('loisirs', i)" class="text-slate-400 hover:text-red-500">×</button>
+              </span>
+            </div>
+          </div>
+          
+        </section>
+
+        <div *ngIf="message" 
+          [ngClass]="messageType === 'success' ? 'bg-green-100 border-green-400 text-green-700' : 'bg-red-100 border-red-400 text-red-700'"
+          class="mb-6 border px-4 py-3 rounded-lg relative flex items-center gap-2 shadow-sm">
+        <span class="text-xl">{{ messageType === 'success' ? '✅' : '⚠️' }}</span>
+        {{ message }}
+      </div>
+        <div class="pt-10 flex flex-col sm:flex-row justify-center gap-6 border-t border-slate-100">
+          <button type="button" (click)="previewHtml()" class="px-8 py-3.5 bg-white border-2 border-slate-800 text-slate-800 rounded-xl font-bold hover:bg-slate-50 transition shadow-sm hover:-translate-y-0.5 transform">
+            👁️ Aperçu HTML
+          </button>
+          <button type="button" (click)="generatePdf()" class="px-8 py-3.5 bg-indigo-600 text-white rounded-xl font-bold hover:bg-indigo-700 transition shadow-lg shadow-indigo-200 hover:-translate-y-0.5 transform">
+            📥 Générer mon PDF
+          </button>
+        </div>
+
+      </form>
+    </div>
